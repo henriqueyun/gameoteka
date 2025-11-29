@@ -8,6 +8,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { BacklogGamesModule } from './backlog-games/backlog-games.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
+import { DevicesModule } from './devices/devices.module';
+import { DevicesController } from './devices/devices.controller';
+import { DevicesService } from './devices/devices.service';
 
 @Module({
   imports: [
@@ -35,9 +38,10 @@ import { DataSource } from 'typeorm';
     }),
     GamesModule,
     BacklogGamesModule,
+    DevicesModule,
   ],
-  controllers: [AppController, GamesController],
-  providers: [AppService, GamesService],
+  controllers: [AppController, GamesController, DevicesController],
+  providers: [AppService, GamesService, DevicesService],
 
 })
 export class AppModule {}
