@@ -3,15 +3,15 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { GamesModule } from './games/games.module';
 import { GamesService } from './games/games.service';
-import { GamesController } from './games/games.controller';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { BacklogGamesModule } from './backlog-games/backlog-games.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import { DevicesModule } from './devices/devices.module';
-import { DevicesController } from './devices/devices.controller';
 import { DevicesService } from './devices/devices.service';
-
+import { GameplaysModule } from './gameplays/gameplays.module';
+import { GameplaysProducerModule } from './gameplays-producer/gameplays-producer.module';
+                                                              
 @Module({
   imports: [
     ConfigModule.forRoot({ envFilePath: '.env.local' }),
@@ -39,8 +39,10 @@ import { DevicesService } from './devices/devices.service';
     GamesModule,
     BacklogGamesModule,
     DevicesModule,
+    GameplaysModule,
+    GameplaysProducerModule,
   ],
-  controllers: [AppController, GamesController, DevicesController],
+  controllers: [AppController],
   providers: [AppService, GamesService, DevicesService],
 
 })
