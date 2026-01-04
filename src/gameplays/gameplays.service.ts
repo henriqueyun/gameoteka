@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { CreateGameplayDto } from './dto/create-gameplay.dto';
 import { UpdateGameplayDto } from './dto/update-gameplay.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -17,8 +17,20 @@ export class GameplaysService {
     })
 
     const order = count + 1
+    try {
+      return await this.gameplaysRepository.save({ ...createGameplayDto, order })
+    } catch (error) {
+      console.error(error)
+      
+      const errorName = 'Error creating gameplay'
 
-    return await this.gameplaysRepository.save({ ...createGameplayDto, order })
+      const FK_VIOLATION = 23503
+      if (error?.code == FK_VIOLATION) {
+        throw new BadRequestException(errorName)
+      }
+
+      throw new InternalServerErrorException(errorName)
+    }
   }
 
   async findAll() {
@@ -28,7 +40,19 @@ export class GameplaysService {
   async update(id: string, updateGameplayDto: UpdateGameplayDto) {
     const originalGameplay = await this.gameplaysRepository.findOne({ where: { uuid: id }});
     const updatedGameplay = await this.gameplaysRepository.merge(originalGameplay, updateGameplayDto)
-    return await this.gameplaysRepository.save(updatedGameplay)
+    
+    try {
+      return await this.gameplaysRepository.save(updatedGameplay)
+    } catch (error) {
+      const errorName = 'Error updating gameplay'
+
+      const FK_VIOLATION = 23503
+      if (error?.code == FK_VIOLATION) {
+        throw new BadRequestException(errorName)
+      }
+
+      throw new InternalServerErrorException(errorName)
+    }
   }
 
   async remove(id: string) {

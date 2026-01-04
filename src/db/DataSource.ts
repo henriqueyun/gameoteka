@@ -11,8 +11,8 @@ const AppDataSource = new DataSource({
     username: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    entities: ['src/**/entities/*.entity.*'],
-    migrations: ['src/db/migrations/*.ts']
+    entities: ['src/**/entities/*.entity.*','dist/**/entities/*.entity.*',],
+    migrations: ['src/db/migrations/*.ts', 'dist/db/migrations/*.ts']
 })
 
 export default AppDataSource
