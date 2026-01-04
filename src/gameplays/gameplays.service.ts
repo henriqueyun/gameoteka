@@ -10,11 +10,13 @@ export class GameplaysService {
   constructor(@InjectRepository(Gameplay) private gameplaysRepository: Repository<Gameplay>) {}
 
   async create(createGameplayDto: CreateGameplayDto) {
-    const order = await this.gameplaysRepository.count({
+    const count = await this.gameplaysRepository.count({
       where: {
         user: createGameplayDto.user
       }
     })
+
+    const order = count + 1
 
     return await this.gameplaysRepository.save({ ...createGameplayDto, order })
   }

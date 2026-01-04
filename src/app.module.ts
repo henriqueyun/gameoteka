@@ -10,7 +10,6 @@ import { DataSource } from 'typeorm';
 import { DevicesModule } from './devices/devices.module';
 import { DevicesService } from './devices/devices.service';
 import { GameplaysModule } from './gameplays/gameplays.module';
-import { GameplaysProducerModule } from './gameplays-producer/gameplays-producer.module';
                                                               
 @Module({
   imports: [
@@ -40,7 +39,6 @@ import { GameplaysProducerModule } from './gameplays-producer/gameplays-producer
     BacklogGamesModule,
     DevicesModule,
     GameplaysModule,
-    GameplaysProducerModule,
   ],
   controllers: [AppController],
   providers: [AppService, GamesService, DevicesService],
