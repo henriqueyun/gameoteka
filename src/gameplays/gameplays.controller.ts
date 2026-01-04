@@ -23,7 +23,7 @@ export class GameplaysController {
   // }
 
   @Patch(':id')
-  update(@Param() id: string, @Body() updateGameplayDto: UpdateGameplayDto) {
+  update(@Param('id') id: string, @Body() updateGameplayDto: UpdateGameplayDto) {
     return this.gameplaysService.update(id, updateGameplayDto);
   }
 

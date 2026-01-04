@@ -1,13 +1,12 @@
 import { BacklogGame } from "../../backlog-games/entities/backlog-game.entity";
 import { Device } from "../../devices/entities/device.entity";
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class Gameplay {
     @PrimaryGeneratedColumn('uuid')
     uuid: string
 
-    @Column()
     @OneToOne(type => BacklogGame)
     @JoinColumn()
     backlogGame: string
@@ -24,8 +23,7 @@ export class Gameplay {
     @Column({ nullable: true })
     emulator: string
 
-    @Column({ nullable: true })
-    @OneToOne(type => Device)
+    @ManyToOne(() => Device, { nullable: true })
     @JoinColumn()
     device: string
 

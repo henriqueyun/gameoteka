@@ -34,7 +34,9 @@ export class GameplaysService {
   }
 
   async findAll() {
-    return await this.gameplaysRepository.find()
+    return await this.gameplaysRepository.find({
+       relations: ['backlogGame', 'device']
+    })
   }
 
   async update(id: string, updateGameplayDto: UpdateGameplayDto) {
@@ -44,6 +46,7 @@ export class GameplaysService {
     try {
       return await this.gameplaysRepository.save(updatedGameplay)
     } catch (error) {
+      console.error(error)
       const errorName = 'Error updating gameplay'
 
       const FK_VIOLATION = 23503
