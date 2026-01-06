@@ -1,4 +1,5 @@
-import { Entity, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, PrimaryGeneratedColumn } from "typeorm";
+import { User } from "../../users/entities/user.entity";
+import { Entity, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from "typeorm";
 
 @Entity()
 export class BacklogGame {
@@ -9,11 +10,9 @@ export class BacklogGame {
     igdb_id: number
 
     @Column({ nullable: true })
-    @Column()
     platform: string
 
     @Column({ nullable: true })
-    @Column()
     priority: number
 
     @Column({ nullable: true })
@@ -22,8 +21,12 @@ export class BacklogGame {
     @Column({ default: false })
     hasStarted: boolean
 
-    @Column({ default: 'admin' })
-    user: string
+    @ManyToOne(() => User)
+    @JoinColumn({ name: 'userUuid' })
+    user: User
+
+    @Column({ name: 'userUuid' })
+    userUuid: string // use for find, count and at 'where' in general
 
     @CreateDateColumn()
     createdAt: string

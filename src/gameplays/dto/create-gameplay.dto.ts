@@ -17,7 +17,7 @@ export class CreateGameplayDto {
     emulator?: string
     @IsString()
     @IsOptional()
-    device?: string
+    deviceUuid: string
     @IsBoolean()
     @IsOptional()
     hasFullCompletion?: boolean

@@ -9,7 +9,4 @@ export class UpdateBacklogGameDto extends PartialType(CreateBacklogGameDto) {
     @IsOptional()
     @IsString()
     priority?: number
-    @IsOptional()
-    @IsString()
-    user?: string
 }

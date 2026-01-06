@@ -3,18 +3,14 @@ import { CreateGameplayDto } from './dto/create-gameplay.dto';
 import { UpdateGameplayDto } from './dto/update-gameplay.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Gameplay } from './entities/gameplay.entity';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 
 @Injectable()
 export class GameplaysService {
   constructor(@InjectRepository(Gameplay) private gameplaysRepository: Repository<Gameplay>) {}
 
   async create(createGameplayDto: CreateGameplayDto) {
-    const count = await this.gameplaysRepository.count({
-      where: {
-        user: createGameplayDto.user
-      }
-    })
+    const count = await this.gameplaysRepository.count({})
 
     const order = count + 1
     try {
@@ -34,8 +30,12 @@ export class GameplaysService {
   }
 
   async findAll() {
+
     return await this.gameplaysRepository.find({
-       relations: ['backlogGame', 'device']
+       relations: ['backlogGame', 'device'],
+       where: {
+          device: In(['2a2b20df-89e7-4b2c-9060-f136ff94be73'])
+       }
     })
   }
 

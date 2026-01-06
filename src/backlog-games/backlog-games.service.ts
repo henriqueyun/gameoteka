@@ -10,31 +10,32 @@ export class BacklogGamesService {
 
   constructor(@InjectRepository(BacklogGame) private backlogRepository: Repository<BacklogGame>) {}
 
-  async create(createBacklogGameDto: CreateBacklogGameDto) {
-    const order = await this.backlogRepository.count({
-      where: {
-        user: createBacklogGameDto.user
-      }
+  async create(userId: string, createBacklogGameDto: CreateBacklogGameDto) {
+    const count = await this.backlogRepository.count({
+      where: { userUuid: userId }
     })
 
-    return await this.backlogRepository.save({...createBacklogGameDto, order})
+    const order = count + 1 
+
+    
+    return await this.backlogRepository.save({ ...createBacklogGameDto, order, userUuid: userId })
   }
 
-  async findAll() {
-    return await this.backlogRepository.find()
+  async findAll(userId: string) {
+    return await this.backlogRepository.find({ where: { userUuid: userId }})
   }
 
-  async findOne(id: string) {
-    return await this.backlogRepository.findOne({ where: { uuid: id }})
+  async findOne(id: string, userId: string) {
+    return await this.backlogRepository.findOne({ where: { uuid: id, userUuid: userId }})
   }
 
-  async update(id: string, updateBacklogGameDto: UpdateBacklogGameDto) {
-    const originalBacklogGame = await this.backlogRepository.findOne({ where: { uuid: id }})
+  async update(id: string, updateBacklogGameDto: UpdateBacklogGameDto, userId: string) {
+    const originalBacklogGame = await this.backlogRepository.findOne({ where: { uuid: id, userUuid: userId }})
     const updatedBacklogGame = { ...originalBacklogGame, ...updateBacklogGameDto }
     return this.backlogRepository.save(updatedBacklogGame)
   }
 
-  async remove(id: string) {
-    return await this.backlogRepository.softDelete(id)
+  async remove(id: string, userId: string) {
+    return await this.backlogRepository.softDelete({ uuid: id, userUuid: userId })
   }
 }

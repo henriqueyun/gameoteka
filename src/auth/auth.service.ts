@@ -23,6 +23,7 @@ export class AuthService {
 
         const payload = { 
             sub: user.uuid,
+            uuid: user.uuid,
             email: user.email,
             name: user.fullName
         }

@@ -10,7 +10,4 @@ export class CreateBacklogGameDto {
     @IsOptional()
     @IsString()
     igdb_id: number
-    @IsOptional()
-    @IsString()
-    user?: string
 }

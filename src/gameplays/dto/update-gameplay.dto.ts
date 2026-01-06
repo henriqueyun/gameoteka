@@ -20,7 +20,7 @@ export class UpdateGameplayDto extends PartialType(CreateGameplayDto) {
     emulator?: string
     @IsString()
     @IsOptional()
-    device?: string
+    deviceUuid: string
     @IsBoolean()
     @IsOptional()
     hasFullCompletion?: boolean

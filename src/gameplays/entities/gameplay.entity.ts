@@ -25,7 +25,10 @@ export class Gameplay {
 
     @ManyToOne(() => Device, { nullable: true })
     @JoinColumn()
-    device: string
+    device: Device
+
+    @Column({ nullable: true })
+    deviceUuid: string
 
     @Column({ nullable: true, default: false })
     hasFullCompletion: boolean
@@ -41,9 +44,6 @@ export class Gameplay {
 
     @Column()
     order: number
-
-    @Column({ default: 'admin' })
-    user: string
 
     @Column({ nullable: true })
     additionalInfo: string
