@@ -9,12 +9,16 @@ import { In, Repository } from 'typeorm';
 export class GameplaysService {
   constructor(@InjectRepository(Gameplay) private gameplaysRepository: Repository<Gameplay>) {}
 
-  async create(createGameplayDto: CreateGameplayDto) {
-    const count = await this.gameplaysRepository.count({})
+  async create(createGameplayDto: CreateGameplayDto, userId: string) {
+    const count = await this.gameplaysRepository.count({
+      where: {
+        userUuid: userId
+      }
+    })
 
     const order = count + 1
     try {
-      return await this.gameplaysRepository.save({ ...createGameplayDto, order })
+      return await this.gameplaysRepository.save({ ...createGameplayDto, order, userUuid: userId })
     } catch (error) {
       console.error(error)
       
@@ -29,19 +33,17 @@ export class GameplaysService {
     }
   }
 
-  async findAll() {
+  async findAll(userId: string) {
 
     return await this.gameplaysRepository.find({
        relations: ['backlogGame', 'device'],
-       where: {
-          device: In(['2a2b20df-89e7-4b2c-9060-f136ff94be73'])
-       }
+       where: { userUuid: userId }
     })
   }
 
-  async update(id: string, updateGameplayDto: UpdateGameplayDto) {
+  async update(id: string, updateGameplayDto: UpdateGameplayDto, userId: string) {
     const originalGameplay = await this.gameplaysRepository.findOne({ where: { uuid: id }});
-    const updatedGameplay = await this.gameplaysRepository.merge(originalGameplay, updateGameplayDto)
+    const updatedGameplay = await this.gameplaysRepository.merge(originalGameplay, { ...updateGameplayDto, userUuid: userId })
     
     try {
       return await this.gameplaysRepository.save(updatedGameplay)
@@ -58,7 +60,7 @@ export class GameplaysService {
     }
   }
 
-  async remove(id: string) {
-    return await this.gameplaysRepository.softDelete({ uuid: id })
+  async remove(id: string, userId: string) {
+    return await this.gameplaysRepository.delete({ uuid: id, userUuid: userId })
   }
 }

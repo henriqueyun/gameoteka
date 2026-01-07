@@ -1,6 +1,7 @@
+import { User } from "../../users/entities/user.entity"
 import { BacklogGame } from "../../backlog-games/entities/backlog-game.entity";
 import { Device } from "../../devices/entities/device.entity";
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToOne, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class Gameplay {
@@ -8,8 +9,11 @@ export class Gameplay {
     uuid: string
 
     @OneToOne(type => BacklogGame)
-    @JoinColumn()
-    backlogGame: string
+    @JoinColumn({ name: 'backlogGameUuid' })
+    backlogGame: BacklogGame
+
+    @Column({ name: 'backlogGameUuid' })
+    backlogGameUuid: string
 
     @Column({ nullable: true })
     timeSpent: number
@@ -47,6 +51,13 @@ export class Gameplay {
 
     @Column({ nullable: true })
     additionalInfo: string
+
+    @ManyToOne(() => User)
+    @JoinColumn({ name: 'userUuid' })
+    user: User
+
+    @Column({ name: 'userUuid' })
+    userUuid: string
 
     @CreateDateColumn()
     createdAt: string

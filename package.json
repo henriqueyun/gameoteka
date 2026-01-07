@@ -20,7 +20,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "db:migration:generate": "npx typeorm-ts-node-commonjs migration:generate -d src/db/DataSource.ts",
     "db:migration:run": "npx typeorm-ts-node-commonjs migration:run -d src/db/DataSource.ts",
-    "db:migration:drop": "npx typeorm-ts-node-commonjs migration:generate -d src/db/DataSource.ts"
+    "db:drop": "npx typeorm-ts-node-commonjs schema:drop -d src/db/DataSource.ts"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",

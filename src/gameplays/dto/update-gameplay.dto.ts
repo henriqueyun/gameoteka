@@ -5,7 +5,7 @@ import { IsBoolean, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, Ma
 export class UpdateGameplayDto extends PartialType(CreateGameplayDto) {
     @IsUUID()
     @IsNotEmpty()
-    backlogGame: string
+    backlogGameUuid: string
     @IsOptional()
     @IsNumber()
     timeSpent?: number
@@ -38,6 +38,4 @@ export class UpdateGameplayDto extends PartialType(CreateGameplayDto) {
     @IsString()
     @IsOptional()
     additionalInfo?: string
-    @IsString()
-    user: string
 }

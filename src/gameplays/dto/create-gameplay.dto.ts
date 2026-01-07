@@ -3,7 +3,7 @@ import { isBoolean, IsBoolean, IsEnum, IsIn, IsNotEmpty, IsNumber, isNumber, IsO
 export class CreateGameplayDto {
     @IsUUID()
     @IsNotEmpty()
-    backlogGame: string
+    backlogGameUuid: string
     @IsNumber()
     @IsOptional()
     timeSpent?: number
@@ -35,7 +35,4 @@ export class CreateGameplayDto {
     @IsString()
     @IsOptional()
     additionalInfo?: string
-    @IsString()
-    @IsNotEmpty()
-    user: string
 }
