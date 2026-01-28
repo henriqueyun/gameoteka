@@ -11,13 +11,7 @@ export class BacklogGamesService {
   constructor(@InjectRepository(BacklogGame) private backlogRepository: Repository<BacklogGame>) {}
 
   async create(userId: string, createBacklogGameDto: CreateBacklogGameDto) {
-    const count = await this.backlogRepository.count({
-      where: { userUuid: userId }
-    })
-
-    const order = count + 1 
-
-    
+    const order = await this.getOrder(userId)
     return await this.backlogRepository.save({ ...createBacklogGameDto, order, userUuid: userId })
   }
 
@@ -38,4 +32,13 @@ export class BacklogGamesService {
   async remove(id: string, userId: string) {
     return await this.backlogRepository.softDelete({ uuid: id, userUuid: userId })
   }
+
+  async getOrder(userId: string) {
+    const count = await this.backlogRepository.count({
+      where: { userUuid: userId }
+    })
+    const order = count + 1 
+    return order
+  }
+  
 }

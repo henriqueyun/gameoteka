@@ -6,7 +6,10 @@ export class BacklogGame {
     @PrimaryGeneratedColumn('uuid')
     uuid: string
 
-    @Column()
+    @Column({ nullable: true })
+    game: string
+
+    @Column({ nullable: true })
     igdb_id: number
 
     @Column({ nullable: true })
@@ -20,6 +23,18 @@ export class BacklogGame {
 
     @Column({ default: false })
     hasStarted: boolean
+
+    @Column({ nullable: true })
+    genre: string
+
+    @Column({ nullable: true })
+    subGenre: string
+
+    @Column({ nullable: true })
+    howLongToBeat: string
+
+    @Column({ nullable: true })
+    players: string
 
     @ManyToOne(() => User)
     @JoinColumn({ name: 'userUuid' })

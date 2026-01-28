@@ -10,6 +10,12 @@ import { AuthGuard } from 'src/auth/auth.guard';
 export class BacklogGamesController {
   constructor(private readonly backlogGamesService: BacklogGamesService) {}
 
+  @Get('/order')
+  async getOrder(@User('uuid') userId) {
+    const order = await this.backlogGamesService.getOrder(userId);
+    return { order }
+  }
+
   @Post()
   create(@User('uuid') userId, @Body() createBacklogGameDto: CreateBacklogGameDto) {
     return this.backlogGamesService.create(userId, createBacklogGameDto);
@@ -34,4 +40,5 @@ export class BacklogGamesController {
   remove(@User('uuid') userId, @Param('id') id: string) {
     return this.backlogGamesService.remove(id, userId)
   }
+
 }
